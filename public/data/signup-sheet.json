@@ -1,0 +1,66 @@
+{
+  "title": "Spring Community Cleanup",
+  "description": "Help us clean up Riverside Park! Sign up for a shift below.",
+  "slotGroups": [
+    {
+      "id": "morning",
+      "label": "Morning Shift — 8:00 AM to 12:00 PM",
+      "slots": [
+        {
+          "id": "s1",
+          "label": "Trail clearing",
+          "capacity": 4,
+          "participants": [
+            "Alice M.",
+            "Bob K."
+          ]
+        },
+        {
+          "id": "s2",
+          "label": "Trash pickup (east side)",
+          "capacity": 6,
+          "participants": [
+            "Carol R."
+          ]
+        },
+        {
+          "id": "s3",
+          "label": "Recycling sorting",
+          "capacity": 3,
+          "participants": []
+        }
+      ]
+    },
+    {
+      "id": "afternoon",
+      "label": "Afternoon Shift — 1:00 PM to 5:00 PM",
+      "slots": [
+        {
+          "id": "s4",
+          "label": "Trail clearing",
+          "capacity": 4,
+          "participants": []
+        },
+        {
+          "id": "s5",
+          "label": "Trash pickup (west side)",
+          "capacity": 6,
+          "participants": [
+            "Dave L.",
+            "Eve S.",
+            "Frank T."
+          ]
+        },
+        {
+          "id": "s6",
+          "label": "Paint benches",
+          "capacity": 2,
+          "participants": [
+            "Grace H.",
+            "Hank W."
+          ]
+        }
+      ]
+    }
+  ]
+}
