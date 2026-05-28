@@ -1,4 +1,70 @@
-:root {
+@import "./styles/tokens.css";
 
+/* resets */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
+html {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    font-size: var(--base-font-size);
+    font-family: var(--base-font-family);
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    transition: background-color 0.15s, color 0.15s;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: var(--font-size-xxlarge);
+    font-weight: var(--font-weight-bold);
+}
+h2 {
+    font-size: var(--font-size-xlarge);
+}
+h3 {
+    font-size: var(--font-size-large);
+}
+h4 {
+    font-size: var(--font-size-medium);
+}
+h5 {
+    font-size: var(--font-size-base);
+}
+h6 {
+    font-size: var(--font-size-small);
+}
+
+p {
+    margin: 0;
+}
+
+button {
+    cursor: var(--button-cursor);
+    border: var(--button-border);
+    border-radius: var(--button-border-radius);
+    background: var(--button-bg);
+    color: var(--button-text-color);
+    padding: var(--button-padding);
+    transition: background-color 0.15s, color 0.15s;
+}

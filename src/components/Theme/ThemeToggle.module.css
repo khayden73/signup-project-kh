@@ -1,0 +1,13 @@
+.themeToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    transition: color 0.15s, border-color 0.15s;
+
+    &:hover {
+        color: var(--color-text-primary);
+        border-color: var(--color-text-secondary);
+    }
+}
