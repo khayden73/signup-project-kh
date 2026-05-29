@@ -1,6 +1,7 @@
 import type { SlotData, SlotGroupData } from "@/types.ts";
 import { Button } from "@/components/ui/Button.tsx";
 import { useSignUpSheet } from "@/components/SignupSheet/useSignupSheet.ts";
+import styles from "./SlotAction.module.css";
 
 interface SlotActionProps {
   slotId: SlotData["id"];
@@ -21,6 +22,8 @@ const actions = {
 function SlotAction({ slotId, groupId }: SlotActionProps) {
   const { getSlot, currentUser, dispatch } = useSignUpSheet();
   const slot = getSlot(slotId, groupId);
+  const remainingSpots =
+    (slot && slot.capacity - slot.participants.length) || 0;
 
   if (!slot) return null;
 
@@ -42,8 +45,18 @@ function SlotAction({ slotId, groupId }: SlotActionProps) {
     });
   };
   return (
-    <>
+    <div className={styles.slotActionContainer}>
+      {remainingSpots > 0 ? (
+        <span className={styles.spotsCount}>
+          {remainingSpots} / {slot.capacity} spots
+        </span>
+      ) : (
+        <span className={`${styles.spotsCount} ${styles.full}`}>
+          no spots left
+        </span>
+      )}
       <Button.Primary
+        className={`${styles.slotActionCta} ${isSignedUp && styles.cancel}`}
         onClick={handleClick}
         disabled={isFull && !isSignedUp}
         ariaLabel={
@@ -52,7 +65,7 @@ function SlotAction({ slotId, groupId }: SlotActionProps) {
       >
         {isSignedUp ? actions.CANCEL.buttonText : actions.SIGN_UP.buttonText}
       </Button.Primary>
-    </>
+    </div>
   );
 }
 

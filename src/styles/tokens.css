@@ -67,15 +67,20 @@
     /* component-specific needs to move to components */
     --color-slot-available: #2a6b3c;
     --color-slot-full: #9a9a94;
-    --color-slot-signed-up: #1d6fa4;
+    --color-slot-signed-up: #185D8C;
 
+    /* colors */
+    --color-error: #ff0000;
+    --color-success: #009500;
+    --color-warning: #B30000;
+    --color-info: #0000ff;
 }
 
 [data-theme="dark"] {
     --color-primary: #e8e8e2;
     --color-secondary: #888882;
-    --color-bg: #0f0f0f;
-    --color-surface: #1a1a1a;
+    --color-bg: #003000;
+    --color-surface: #1a2a1a;
     --color-surface-hover: #242424;
     --color-border: #2a2a2a;
     --color-text-disabled: #555550;
@@ -88,4 +93,10 @@
     --color-slot-available: #c8f060;
     --color-slot-full: #555550;
     --color-slot-signed-up: #6bb5ff;
+
+    /* colors */
+    --color-error: #ff0000;
+    --color-success: #00C200;
+    --color-warning: #FF8A8A;
+    --color-info: #9E9EFF;
 }

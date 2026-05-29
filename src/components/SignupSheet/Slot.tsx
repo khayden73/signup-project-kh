@@ -2,6 +2,7 @@ import type { SlotData, SlotGroupData } from "@/types.ts";
 import { SlotAction } from "@/components/SignupSheet/SlotAction.tsx";
 import styles from "./Slot.module.css";
 import { useSignUpSheet } from "@/components/SignupSheet/useSignupSheet.ts";
+import { ParticipantBadge } from "@/components/ParticipantBadge/ParticipantBadge.tsx";
 
 interface SlotProps {
   slotId: SlotData["id"];
@@ -18,14 +19,16 @@ function Slot({ slotId, groupId }: SlotProps) {
         <p>error</p>
       ) : (
         <>
-          <h3>{slot.label}</h3>
+          <header className={styles.slotHeader}>
+            <h3>{slot.label}</h3>
+            <SlotAction slotId={slotId} groupId={groupId} />
+          </header>
 
-          <ul>
+          <section className={styles.participantList}>
             {slot.participants.map((participant, index) => (
-              <li key={index}>{participant}</li>
+              <ParticipantBadge key={index} participant={participant} />
             ))}
-          </ul>
-          <SlotAction slotId={slotId} groupId={groupId} />
+          </section>
         </>
       )}
     </div>
