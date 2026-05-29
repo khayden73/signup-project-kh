@@ -1,6 +1,0 @@
-.signup-sheet-container {
-    display: flex;
-    flex-direction: column;
-    padding: var(--space-4);
-    background: lightpink; /* FPO */
-}
