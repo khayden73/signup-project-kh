@@ -36,27 +36,32 @@
     --button-font-weight: var(--font-weight-medium);
     --button-border-radius: var(--radius-md);
     --button-padding: 0.5rem 1rem;
-    --button-bg: transparent;
+    --button-bg: ;
     --button-text-color: inherit;
-    --button-border: none;
+    --button-border: 1px solid var(--color-border);
 
 }
 
 /* light theme as default */
 :root,
 [data-theme="light"] {
+    --color-primary: #1a1a18;
+    --color-secondary: #4a4a45;
+
     /* Color — Surface */
     --color-bg: #f5f4f0;
     --color-surface: #ffffff;
+    --color-surface-hover: #eeedea;
     --color-border: #dddbd6;
 
     /* Color — Text */
-    --color-text-primary: #1a1a18;
-    --color-text-secondary: #4a4a45;
+    --color-text-primary: var(--color-primary);
+    --color-text-secondary: var(--color-secondary);
     --color-text-disabled: #9a9a94;
 
     /* Color — Interactive */
     --color-accent: #2a6b3c;
+    --color-accent-text: #ffffff;
     --color-accent-hover: #1f5230;
     --color-accent-subtle: rgba(42, 107, 60, 0.08);
 
@@ -68,13 +73,15 @@
 }
 
 [data-theme="dark"] {
+    --color-primary: #e8e8e2;
+    --color-secondary: #888882;
     --color-bg: #0f0f0f;
     --color-surface: #1a1a1a;
+    --color-surface-hover: #242424;
     --color-border: #2a2a2a;
-    --color-text-primary: #e8e8e2;
-    --color-text-secondary: #888882;
     --color-text-disabled: #555550;
     --color-accent: #c8f060;
+    --color-accent-text: #1a1a18;
     --color-accent-hover: #d4f57a;
     --color-accent-subtle: rgba(200, 240, 96, 0.10);
 

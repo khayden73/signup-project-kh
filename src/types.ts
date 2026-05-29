@@ -7,7 +7,7 @@ export type SlotData = {
   participants: ParticipantData[];
 };
 
-export type SlotGroup = {
+export type SlotGroupData = {
   id: string;
   label: string;
   slots: SlotData[];
@@ -16,10 +16,27 @@ export type SlotGroup = {
 export type SignUpSheetData = {
   title: string;
   description: string;
-  slotGroups: SlotGroup[];
+  slotGroups: SlotGroupData[];
 };
 
-export type CurrentUserData = ParticipantData;
+export type CurrentUserData = {
+  name: string;
+};
+
+export type SignUpSheetState = Pick<
+  SignUpSheetData,
+  "title" | "description"
+> & {
+  slotGroups: SlotGroupData[];
+};
+
+export type SignupActions = "SIGN_UP" | "CANCEL";
+
+export type SignUpSheetAction = {
+  type: SignupActions;
+  slotId: string;
+  participantName: string;
+};
 
 // Derived — useful for SlotAction and Slot rendering logic
 export type SlotStatusOptions = "available" | "full" | "signed-up";

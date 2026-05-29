@@ -59,6 +59,8 @@ p {
     margin: 0;
 }
 
+/* Moved to Button component as button-base */
+/*
 button {
     cursor: var(--button-cursor);
     border: var(--button-border);
@@ -67,4 +69,4 @@ button {
     color: var(--button-text-color);
     padding: var(--button-padding);
     transition: background-color 0.15s, color 0.15s;
-}
+}*/

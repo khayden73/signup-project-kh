@@ -1,17 +1,13 @@
 import { SunIcon, MoonIcon } from "@primer/octicons-react";
 import { useTheme } from "@/components/Theme/useTheme.ts";
-import styles from "./ThemeToggle.module.css";
+import { Button } from "@/components/ui/Button.tsx";
 
 function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
   return (
-    <button
-      onClick={toggleTheme}
-      className={styles.themeToggle}
-      aria-label="Toggle theme"
-    >
+    <Button.Icon onClick={toggleTheme} ariaLabel="Toggle theme">
       {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-    </button>
+    </Button.Icon>
   );
 }
 
