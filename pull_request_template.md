@@ -16,19 +16,27 @@ Include links to any documents related to these changes (designs, product, RFC/A
 
 ### Feature Flags or A/B Testing
 
-Are any of these changes behind feature flags? Is there a rollout plan?
+_Are any of these changes behind feature flags? Is there a rollout plan?_
 
-Are any of these changes for an A/B test?
+no || yes (add details)
+
+_Are any of these changes for an A/B test?_
+
+no || yes (add details)
 
 ### Rollback
 
-If necessary to rollback, would reverting this PR have any negative side effects?
+_If necessary to rollback, would reverting this PR have any negative side effects?_
 
-What, if any, other changes would need to be made for rollback (feature gates, other PRs)?
+no || yes (add details)
+
+_What, if any, other changes would need to be made for rollback (feature gates, other PRs)?_
+
+no || yes (add details)
 
 ### Testing
 
-How was this PR tested? Please describe in detail so the process can be repeated.
+How was this PR tested?
 
 - [ ] Automated tests added/updated (unit, integration, ...)
     - <!-- describe here -->
@@ -39,9 +47,13 @@ How was this PR tested? Please describe in detail so the process can be repeated
 
 ### Monitoring
 
-Are there any graphs, logs or other metrics to keep an eye on once this is deployed?
+_Are there any graphs, logs or other metrics to keep an eye on once this is deployed?_
 
-Are there any alerts created for this change?
+no || yes (add details)
+
+_Are there any alerts created for this change?_
+
+no || yes (add details)
 
 ### Quality and Accessibility
 
