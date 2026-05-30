@@ -3,6 +3,7 @@ import { Slot } from "./Slot/Slot.tsx";
 import { Header } from "./Header/Header.tsx";
 import type {
   CurrentUserData,
+  SignupSheetCallback,
   SignUpSheetData,
   SignUpSheetState,
   SlotData,
@@ -17,9 +18,17 @@ interface SignUpSheetProps {
   children: ReactNode;
   data: SignUpSheetData;
   currentUser: CurrentUserData;
+  onSignUp?: SignupSheetCallback;
+  onCancel?: SignupSheetCallback;
 }
 
-function SignUpSheet({ children, data, currentUser }: SignUpSheetProps) {
+function SignUpSheet({
+  children,
+  data,
+  currentUser,
+  onSignUp,
+  onCancel,
+}: SignUpSheetProps) {
   // note: changes to initialState require a full browser reload
   // HMR will not reinitialize useReducer on hot update
   const initialState: SignUpSheetState = {
@@ -41,7 +50,15 @@ function SignUpSheet({ children, data, currentUser }: SignUpSheetProps) {
 
   return (
     <SignUpSheetContext.Provider
-      value={{ state, currentUser, dispatch, getGroup, getSlot }}
+      value={{
+        state,
+        currentUser,
+        dispatch,
+        getGroup,
+        getSlot,
+        onSignUp,
+        onCancel,
+      }}
     >
       <div className={styles.signupSheetContainer}>{children}</div>
     </SignUpSheetContext.Provider>

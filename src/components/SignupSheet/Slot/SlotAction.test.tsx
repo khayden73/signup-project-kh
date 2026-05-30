@@ -157,4 +157,86 @@ describe("SlotAction", () => {
       participantName: "John Doe",
     });
   });
+
+  it("calls onSignUp with slotId and participantName when signing up", () => {
+    const mockOnSignUp = vi.fn();
+    mockGetSlot.mockReturnValue({
+      id: "1",
+      capacity: 10,
+      participants: [],
+      label: "Slot 1",
+    });
+    (useSignUpSheet as any).mockReturnValue({
+      getSlot: mockGetSlot,
+      currentUser: mockCurrentUser,
+      dispatch: mockDispatch,
+      onSignUp: mockOnSignUp,
+    });
+
+    render(<SlotAction slotId="1" groupId="g1" />);
+    fireEvent.click(
+      screen.getByRole("button", { name: /sign up for this slot/i }),
+    );
+
+    expect(mockOnSignUp).toHaveBeenCalledWith("1", "John Doe");
+  });
+
+  it("calls onCancel with slotId and participantName when cancelling", () => {
+    const mockOnCancel = vi.fn();
+    mockGetSlot.mockReturnValue({
+      id: "1",
+      capacity: 10,
+      participants: ["John Doe"],
+      label: "Slot 1",
+    });
+    (useSignUpSheet as any).mockReturnValue({
+      getSlot: mockGetSlot,
+      currentUser: mockCurrentUser,
+      dispatch: mockDispatch,
+      onCancel: mockOnCancel,
+    });
+
+    render(<SlotAction slotId="1" groupId="g1" />);
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /cancel your sign up for this slot/i,
+      }),
+    );
+
+    expect(mockOnCancel).toHaveBeenCalledWith("1", "John Doe");
+  });
+
+  it("does not throw when onSignUp is not provided", () => {
+    mockGetSlot.mockReturnValue({
+      id: "1",
+      capacity: 10,
+      participants: [],
+      label: "Slot 1",
+    });
+
+    expect(() => {
+      render(<SlotAction slotId="1" groupId="g1" />);
+      fireEvent.click(
+        screen.getByRole("button", { name: /sign up for this slot/i }),
+      );
+    }).not.toThrow();
+  });
+
+  it("does not throw when onCancel is not provided", () => {
+    mockGetSlot.mockReturnValue({
+      id: "1",
+      capacity: 10,
+      participants: ["John Doe"],
+      label: "Slot 1",
+    });
+
+    expect(() => {
+      render(<SlotAction slotId="1" groupId="g1" />);
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: /cancel your sign up for this slot/i,
+        }),
+      );
+    }).not.toThrow();
+  });
 });

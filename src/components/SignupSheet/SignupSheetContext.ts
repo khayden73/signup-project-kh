@@ -6,6 +6,7 @@ import type {
   CurrentUserData,
   SlotGroupData,
   SlotData,
+  SignupSheetCallback,
 } from "@/types";
 
 export type SignUpSheetContextValue = {
@@ -17,6 +18,8 @@ export type SignUpSheetContextValue = {
     slotId: SlotData["id"],
     groupId: SlotGroupData["id"],
   ) => SlotData | undefined;
+  onSignUp?: SignupSheetCallback;
+  onCancel?: SignupSheetCallback;
 };
 
 export const SignUpSheetContext = createContext<SignUpSheetContextValue | null>(

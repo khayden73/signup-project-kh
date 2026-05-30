@@ -21,7 +21,8 @@ const actions = {
 };
 
 function SlotAction({ slotId, groupId }: SlotActionProps) {
-  const { getSlot, currentUser, dispatch } = useSignUpSheet();
+  const { getSlot, currentUser, dispatch, onSignUp, onCancel } =
+    useSignUpSheet();
   const slot = getSlot(slotId, groupId);
   const remainingSpots =
     (slot && slot.capacity - slot.participants.length) || 0;
@@ -39,6 +40,7 @@ function SlotAction({ slotId, groupId }: SlotActionProps) {
         slotId: slot.id,
         participantName: currentUser.name,
       });
+      onCancel?.(slotId, currentUser.name);
       return;
     }
     dispatch({
@@ -46,6 +48,7 @@ function SlotAction({ slotId, groupId }: SlotActionProps) {
       slotId: slot.id,
       participantName: currentUser.name,
     });
+    onSignUp?.(slotId, currentUser.name);
   };
   return (
     <div className={styles.slotActionContainer}>

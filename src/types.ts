@@ -38,9 +38,9 @@ export type SignUpSheetAction = {
   participantName: string;
 };
 
-// Derived — useful for SlotAction and Slot rendering logic
-export type SlotStatusOptions = "available" | "full" | "signed-up";
-
-export type SlotActionOptions = "sign-up" | "sign-out" | "view-details";
-
 export type Theme = "light" | "dark";
+
+export type SignupSheetCallback = (
+  slotId: string,
+  participantName: string,
+) => void;
