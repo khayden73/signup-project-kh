@@ -1,0 +1,37 @@
+.slot-container {
+    display: flex;
+    gap: var(--space-2);
+    flex-direction: column;
+    padding: var(--space-2) 0;
+
+    container-type: inline-size;
+    container-name: slot;
+
+    /* only add border between slots (adjacent sibling selector) */
+    & + & {
+        border-top: 1px solid var(--color-accent);
+    }
+}
+
+.slot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-direction: column;
+
+    @container slot (min-width: 480px) {
+        flex-direction: row;
+    }
+
+    /* container query */
+    container-type: inline-size;
+    container-name: slot-header;
+
+}
+
+.participant-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}

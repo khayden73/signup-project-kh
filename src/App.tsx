@@ -1,12 +1,15 @@
-import './App.css'
+import "./global.css";
+import { ThemeProvider } from "@/components/Theme/ThemeProvider.tsx";
+import { SiteContent } from "@/components/SiteContent.tsx";
 
 function App() {
-
   return (
     <>
-      <h1>Hello World</h1>
+      <ThemeProvider>
+        <SiteContent />
+      </ThemeProvider>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
