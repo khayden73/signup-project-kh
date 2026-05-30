@@ -4,24 +4,27 @@
 import { render, screen, cleanup } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import "@testing-library/jest-dom/vitest";
-import { Slot } from "./Slot";
-import { useSignUpSheet } from "./useSignupSheet";
+import { Slot } from "./Slot.tsx";
+import { useSignUpSheet } from "../useSignupSheet.ts";
 
-vi.mock("./useSignupSheet", () => ({
+vi.mock("../useSignupSheet", () => ({
   useSignUpSheet: vi.fn(),
 }));
 
-vi.mock("@/components/SignupSheet/SlotAction.tsx", () => ({
+vi.mock("@/components/SignupSheet/Slot/SlotAction.tsx", () => ({
   SlotAction: ({ slotId }: { slotId: string }) => (
     <button data-testid={`slot-action-${slotId}`}>Action</button>
   ),
 }));
 
-vi.mock("@/components/ParticipantBadge/ParticipantBadge.tsx", () => ({
-  ParticipantBadge: ({ participant }: { participant: string }) => (
-    <span data-testid="participant-badge">{participant}</span>
-  ),
-}));
+vi.mock(
+  "@/components/SignupSheet/ParticipantBadge/ParticipantBadge.tsx",
+  () => ({
+    ParticipantBadge: ({ participant }: { participant: string }) => (
+      <span data-testid="participant-badge">{participant}</span>
+    ),
+  }),
+);
 
 describe("Slot", () => {
   const mockGetSlot = vi.fn();

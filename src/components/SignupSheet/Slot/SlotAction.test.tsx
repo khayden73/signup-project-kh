@@ -6,11 +6,11 @@
 
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { SlotAction } from "./SlotAction";
-import { useSignUpSheet } from "./useSignupSheet";
+import { SlotAction } from "./SlotAction.tsx";
+import { useSignUpSheet } from "../useSignupSheet.ts";
 import "@testing-library/jest-dom/vitest";
 
-vi.mock("./useSignupSheet", () => ({
+vi.mock("../useSignupSheet", () => ({
   useSignUpSheet: vi.fn(),
 }));
 

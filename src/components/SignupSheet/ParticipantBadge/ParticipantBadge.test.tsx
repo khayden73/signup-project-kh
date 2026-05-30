@@ -4,7 +4,7 @@
 import { render, screen, cleanup } from "@testing-library/react";
 import { describe, it, expect, afterEach } from "vitest";
 import "@testing-library/jest-dom/vitest";
-import { ParticipantBadge } from "./ParticipantBadge";
+import { ParticipantBadge } from "./ParticipantBadge.tsx";
 
 afterEach(() => cleanup());
 
