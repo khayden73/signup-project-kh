@@ -1,7 +1,27 @@
 .participant-badge {
-  background: var(--color-accent);
-  color: var(--color-accent-text);
-  padding: var(--space-2) var(--space-4);
+  background: var(--color-badge-blue);
+  color: var(--color-badge-text);
+  padding: var(--space-1) var(--space-4);
   border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
   width: fit-content;
+
+  /* alternate background colors */
+  & + &:not(.current-user) {
+    &:nth-child(2n) {
+      background-color: var(--color-badge-yellow);
+    }
+    &:nth-child(3n) {
+      background-color: var(--color-badge-purple);
+      color: var(--color-black);
+    }
+    &:nth-child(4n) {
+      background-color: var(--color-badge-gray);
+      color: inherit;
+    }
+  }
+
+  &.current-user {
+    background-color: var(--color-badge-green);
+  }
 }

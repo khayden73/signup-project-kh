@@ -3,7 +3,8 @@ import { SignUpSheetContext } from "@/components/SignupSheet/SignupSheetContext.
 
 export function useSignUpSheet() {
   const context = useContext(SignUpSheetContext);
-  if (!context)
+  if (!context) {
     throw new Error("useSignUpSheet must be used within SignUpSheet");
+  }
   return context;
 }

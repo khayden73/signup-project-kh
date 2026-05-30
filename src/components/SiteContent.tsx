@@ -1,7 +1,7 @@
 import { SignUpSheet } from "@/components/SignupSheet/SignUpSheet.tsx";
 import styles from "./SiteContent.module.css";
 import data from "@/data/signup-sheet.json";
-import { currentUser } from "@/components/User/User.ts";
+import { currentUser } from "@/util/User.ts";
 
 function SiteContent() {
   return (
