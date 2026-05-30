@@ -59,6 +59,11 @@ p {
     margin: 0;
 }
 
+#root {
+    container-name: root-container;
+    container-type: inline-size;
+}
+
 /* Moved to Button component as button-base */
 /*
 button {

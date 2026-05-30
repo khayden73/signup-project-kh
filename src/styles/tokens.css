@@ -70,6 +70,8 @@
     --color-slot-signed-up: #185D8C;
 
     /* colors */
+    --color-white: #ffffff;
+    --color-black: #000000;
     --color-error: #ff0000;
     --color-success: #009500;
     --color-warning: #B30000;
