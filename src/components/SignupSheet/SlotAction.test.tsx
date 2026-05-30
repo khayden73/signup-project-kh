@@ -1,6 +1,9 @@
 /**
  * @vitest-environment jsdom
  */
+
+// testing pre-commit hooks
+
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { SlotAction } from "./SlotAction";
