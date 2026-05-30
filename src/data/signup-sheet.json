@@ -10,18 +10,13 @@
           "id": "s1",
           "label": "Trail clearing",
           "capacity": 4,
-          "participants": [
-            "Alice M.",
-            "Bob K."
-          ]
+          "participants": ["Alice M.", "Bob K."]
         },
         {
           "id": "s2",
           "label": "Trash pickup (east side)",
           "capacity": 6,
-          "participants": [
-            "Carol R."
-          ]
+          "participants": ["Carol R."]
         },
         {
           "id": "s3",
@@ -45,20 +40,13 @@
           "id": "s5",
           "label": "Trash pickup (west side)",
           "capacity": 6,
-          "participants": [
-            "Dave L.",
-            "Eve S.",
-            "Frank T."
-          ]
+          "participants": ["Dave L.", "Eve S.", "Frank T."]
         },
         {
           "id": "s6",
           "label": "Paint benches",
           "capacity": 2,
-          "participants": [
-            "Grace H.",
-            "Hank W."
-          ]
+          "participants": ["Grace H.", "Hank W."]
         }
       ]
     }

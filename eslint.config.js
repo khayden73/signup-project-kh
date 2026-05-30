@@ -22,15 +22,10 @@ export default defineConfig([
 
   // Specific override for test files
   {
-    files: ["**/*.test.ts", "**/*.spec.ts", "**/tests/**/*.ts"],
-    languageOptions: {
-      parser: tsParser,
-    },
-    plugins: {
-      "@typescript-eslint": tsPlugin,
-    },
+    // Target only test files
+    files: ["**/*.test.ts", "**/*.test.tsx"],
     rules: {
-      // allow using type 'any' in tests
+      // Turn off the rule that bans the 'any' type
       "@typescript-eslint/no-explicit-any": "off",
     },
   },

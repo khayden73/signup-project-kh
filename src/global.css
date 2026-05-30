@@ -5,23 +5,25 @@
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-    margin: 0;
-    font-size: var(--base-font-size);
-    font-family: var(--base-font-family);
-    background: var(--color-bg);
-    color: var(--color-text-primary);
-    transition: background-color 0.15s, color 0.15s;
+  margin: 0;
+  font-size: var(--base-font-size);
+  font-family: var(--base-font-family);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
 
 h1,
@@ -30,38 +32,38 @@ h3,
 h4,
 h5,
 h6 {
-    margin: 0;
-    font-weight: var(--font-weight-medium);
-    line-height: 1.2;
+  margin: 0;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
 }
 
 h1 {
-    font-size: var(--font-size-xxlarge);
-    font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xxlarge);
+  font-weight: var(--font-weight-bold);
 }
 h2 {
-    font-size: var(--font-size-xlarge);
+  font-size: var(--font-size-xlarge);
 }
 h3 {
-    font-size: var(--font-size-large);
+  font-size: var(--font-size-large);
 }
 h4 {
-    font-size: var(--font-size-medium);
+  font-size: var(--font-size-medium);
 }
 h5 {
-    font-size: var(--font-size-base);
+  font-size: var(--font-size-base);
 }
 h6 {
-    font-size: var(--font-size-small);
+  font-size: var(--font-size-small);
 }
 
 p {
-    margin: 0;
+  margin: 0;
 }
 
 #root {
-    container-name: root-container;
-    container-type: inline-size;
+  container-name: root-container;
+  container-type: inline-size;
 }
 
 /* Moved to Button component as button-base */

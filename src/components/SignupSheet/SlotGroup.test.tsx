@@ -38,7 +38,9 @@ describe("SlotGroup", () => {
       slots: [],
     });
     render(<SlotGroup groupId="g1" />);
-    expect(screen.getByRole("heading", { name: "Weekend Volunteers" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Weekend Volunteers" }),
+    ).toBeInTheDocument();
   });
 
   it("renders a Slot for each slot in the group", () => {

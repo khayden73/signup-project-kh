@@ -23,12 +23,10 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-//    support for json imports
+    //    support for json imports
     "resolveJsonModule": true,
     "esModuleInterop": true
   },
   "include": ["src"],
-  "references": [
-    { "path": "./tsconfig.node.json" }
-  ]
+  "references": [{ "path": "./tsconfig.node.json" }]
 }

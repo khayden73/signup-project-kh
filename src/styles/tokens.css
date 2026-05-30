@@ -1,104 +1,103 @@
 /* common tokens */
 :root {
-    --base-font-size: 16px;
-    --base-font-family: system-ui, -apple-system, sans-serif;
+  --base-font-size: 16px;
+  --base-font-family: system-ui, -apple-system, sans-serif;
 
-    /* typography */
-    --font-size-base: 1rem;
-    --font-size-small: 0.875rem;
-    --font-size-medium: 1.125rem;
-    --font-size-large: 1.25rem;
-    --font-size-xlarge: 1.5rem;
-    --font-size-xxlarge: 2rem;
-    --font-weight-normal: 400;
-    --font-weight-medium: 500;
-    --font-weight-bold: 700;
+  /* typography */
+  --font-size-base: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-medium: 1.125rem;
+  --font-size-large: 1.25rem;
+  --font-size-xlarge: 1.5rem;
+  --font-size-xxlarge: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
 
-    /* Spacing */
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-6: 1.5rem;
-    --space-8: 2rem;
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
 
-    /* Shape */
-    --radius-sm: 4px;
-    --radius-md: 8px;
-    --radius-full: 9999px;
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
 
-    /* Motion */
-    --transition-fast: 150ms ease;
-    --transition-base: 200ms ease;
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
 
-    /* button basics - can be overridden in themes or components */
-    --button-cursor: pointer;
-    --button-font-weight: var(--font-weight-medium);
-    --button-border-radius: var(--radius-md);
-    --button-padding: 0.5rem 1rem;
-    --button-text-color: inherit;
-    --button-border: 1px solid var(--color-border);
-
+  /* button basics - can be overridden in themes or components */
+  --button-cursor: pointer;
+  --button-font-weight: var(--font-weight-medium);
+  --button-border-radius: var(--radius-md);
+  --button-padding: 0.5rem 1rem;
+  --button-text-color: inherit;
+  --button-border: 1px solid var(--color-border);
 }
 
 /* light theme as default */
 :root,
 [data-theme="light"] {
-    --color-primary: #1a1a18;
-    --color-secondary: #4a4a45;
+  --color-primary: #1a1a18;
+  --color-secondary: #4a4a45;
 
-    /* Color — Surface */
-    --color-bg: #f5f4f0;
-    --color-surface: #ffffff;
-    --color-surface-hover: #eeedea;
-    --color-border: #dddbd6;
+  /* Color — Surface */
+  --color-bg: #f5f4f0;
+  --color-surface: #ffffff;
+  --color-surface-hover: #eeedea;
+  --color-border: #dddbd6;
 
-    /* Color — Text */
-    --color-text-primary: var(--color-primary);
-    --color-text-secondary: var(--color-secondary);
-    --color-text-disabled: #9a9a94;
+  /* Color — Text */
+  --color-text-primary: var(--color-primary);
+  --color-text-secondary: var(--color-secondary);
+  --color-text-disabled: #9a9a94;
 
-    /* Color — Interactive */
-    --color-accent: #2a6b3c;
-    --color-accent-text: #ffffff;
-    --color-accent-hover: #1f5230;
-    --color-accent-subtle: rgba(42, 107, 60, 0.08);
+  /* Color — Interactive */
+  --color-accent: #2a6b3c;
+  --color-accent-text: #ffffff;
+  --color-accent-hover: #1f5230;
+  --color-accent-subtle: rgba(42, 107, 60, 0.08);
 
-    /* component-specific needs to move to components */
-    --color-slot-available: #2a6b3c;
-    --color-slot-full: #9a9a94;
-    --color-slot-signed-up: #185D8C;
+  /* component-specific needs to move to components */
+  --color-slot-available: #2a6b3c;
+  --color-slot-full: #9a9a94;
+  --color-slot-signed-up: #185d8c;
 
-    /* colors */
-    --color-white: #ffffff;
-    --color-black: #000000;
-    --color-error: #ff0000;
-    --color-success: #009500;
-    --color-warning: #B30000;
-    --color-info: #0000ff;
+  /* colors */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-error: #ff0000;
+  --color-success: #009500;
+  --color-warning: #b30000;
+  --color-info: #0000ff;
 }
 
 [data-theme="dark"] {
-    --color-primary: #e8e8e2;
-    --color-secondary: #888882;
-    --color-bg: #003000;
-    --color-surface: #1a2a1a;
-    --color-surface-hover: #242424;
-    --color-border: #2a2a2a;
-    --color-text-disabled: #555550;
-    --color-accent: #c8f060;
-    --color-accent-text: #1a1a18;
-    --color-accent-hover: #d4f57a;
-    --color-accent-subtle: rgba(200, 240, 96, 0.10);
+  --color-primary: #e8e8e2;
+  --color-secondary: #888882;
+  --color-bg: #003000;
+  --color-surface: #1a2a1a;
+  --color-surface-hover: #242424;
+  --color-border: #2a2a2a;
+  --color-text-disabled: #555550;
+  --color-accent: #c8f060;
+  --color-accent-text: #1a1a18;
+  --color-accent-hover: #d4f57a;
+  --color-accent-subtle: rgba(200, 240, 96, 0.1);
 
-    /* component-specific needs to move to components */
-    --color-slot-available: #c8f060;
-    --color-slot-full: #555550;
-    --color-slot-signed-up: #6bb5ff;
+  /* component-specific needs to move to components */
+  --color-slot-available: #c8f060;
+  --color-slot-full: #555550;
+  --color-slot-signed-up: #6bb5ff;
 
-    /* colors */
-    --color-error: #ff0000;
-    --color-success: #00C200;
-    --color-warning: #FF8A8A;
-    --color-info: #9E9EFF;
+  /* colors */
+  --color-error: #ff0000;
+  --color-success: #00c200;
+  --color-warning: #ff8a8a;
+  --color-info: #9e9eff;
 }

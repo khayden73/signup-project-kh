@@ -51,7 +51,9 @@ describe("Slot", () => {
       participants: [],
     });
     render(<Slot slotId="s1" groupId="g1" />);
-    expect(screen.getByRole("heading", { name: "Morning Shift" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Morning Shift" }),
+    ).toBeInTheDocument();
   });
 
   it("renders SlotAction with the correct slotId", () => {

@@ -58,7 +58,3 @@ Importing Github's free [OctoIcons React Icons library](https://github.com/prime
 ### Theming
 
 Theme switching (light/dark mode) will be handled via a `Context Provider` pattern.
-
-
-
-
