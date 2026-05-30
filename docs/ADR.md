@@ -1,60 +1,73 @@
 # Architectural Decision Record
 
-## Project foundation
+## Component API design
 
-### Package Manager
+_why you chose this pattern and what trade-offs you
+considered._
 
-This project was created using `pnpm` due to its advantages over `npm`. Namely some of the built-in security features, but also because it is a faster alternative to `npm`
+The compound component pattern gives the UI flexibility. 
+The consuming component controls the layout and can insert additional content or components that can access the Context. 
+State exists in the Context, avoiding prop drilling to deeply nested components.
 
-In light of recent news of high-profile npm packages like Tanstack being compromised by a malware worm, `pnpm`'s built-in defenses of "supply chain attacks" is a big plus.
-
-### Frontend Build Tool
-
-Vite seemed the best choice as it is lightweight and fairly frictionless setup.
-
-Vite is built on ES modules vs CommonJS, which allows it to start up quicker, as well as CSS modules and has a fast Hot Module Replacement.
-
-### Testing
-
-Vitest is also a lighter, faster tool for unit testing, but has many similarities to those who've used jest.
-
-Test files for the components will be co-located with the component files.
-
-```shell
-| MyComponent.tsx
-| MyComponent.test.tsx
-```
-
-### Styling Setup
-
-CSS modules will be used for styling components. A global CSS with CSS custom properties will be used to handle theming and other "configurable" styles.
-
-Vite supports CSS modules out-of-the-box and allows for classes to be written in `kebab-case` but referenced in the code as `styles.camelCase`. (which is different from NextJS which may require extra type definitions to support it and doesn't support the `kebab-case` without modifying webpack css-loader configurations)
-
-A global `tokens.css` file will be used for managing themes, spacing, fonts, etc.
-
-Like test files, CSS module files will be co-located with the component file.
-
-```shell
-| MyComponent.tsx
-| MyComponent.test.tsx
-| MyComponent.module.css
-```
-
-## Component Organization
-
-The composable components will be saved in `src/components/system`. These are typically the components that might be imported from a packaged design system.
-
-Any additional UI components that may not be part of the "design system" may live in `sr/components/ui` and project-specific components will be in `src/components`.
+The alternative involves a fully data-driven approach where `<SignUpSheet>` renders everything internally.
+It would be simpler to consume but less flexible.
+Any UI change would require updating the component itself, with careful consideration of how it impacts existing use cases. 
+It also concentrates more logic in a single component, reducing predictability and making testing more difficult.
 
 ## State Management
 
-For the purposes of this project, a complex state management solution is not entirely necessary.
+_what approach you used and why. When would you choose differently at scale?_
 
-## UI and Design
+For this project, a complex state management solution was not necessary as it has no routing or API endpoints to fetch data from.
 
-Importing Github's free [OctoIcons React Icons library](https://github.com/primer/octicons/tree/main/lib/octicons_react) to use wherever icons are needed.
+Context plus `useReducer` offered the simplest way to control the flow of data and logic from the top down.
+The Context API along with the reducer hook allows us to iterate and expand as needed, and makes it easy to test.
 
-### Theming
+useReducer also makes state transitions explicit. `SIGN_UP` and `CANCEL` are named actions rather than scattered setState calls, making the logic easier to follow and test.
+The `dispatch` mechanism allows any context consumer to trigger updates without having to pass `setState` functions down through props.
 
-Theme switching (light/dark mode) will be handled via a `Context Provider` pattern.
+### _What should change at scale_
+
+In a production environment where data would be fetched via API, I would recommend using a library such as `RTK-Query` from Redux-Toolkit. That is the recommended approach from the Redux maintainers as of 2024.
+
+`RTK-Query` would allow us to fetch data from the endpoint and cache it during the user session, so there is no need to request it again, unless some action taken by the user necessitates a re-fetch.
+
+In a production environment, the current user's request to sign up would be sent to the API and stored with the rest of the signup sheet's data. The RTK cache would need to be updated after the user takes such an action.
+
+Periodic refreshes or a websocket for real-time updates may be needed to also see when other users interact.
+
+## Theming Strategy
+
+_how tokens are structured, how themes are applied, and
+how this would extend to a full design system._
+
+Theming is defined using CSS custom properties in `tokens.css`.
+Tokens are defined with the naming convention `--{category}-{component}-{variant}`. _(`--color-text-primary`, for example)_
+The default theme is "light", so all tokens are defined globally or under that theme, then they can be overridden in other themes, like "dark".
+
+Toggling "light" and "dark" is handled by a toggle button in the interface.
+`ThemeContext` handles the logic and `ThemeProvider` is wrapped around the entire app.
+The theme is updated in the UI via a `data-theme` attribute on the document object.
+
+Any component can also override these custom properties if needed, by explicitly setting them.
+
+An alternative might be a CSS-in-JS solution, but that puts a lot of the styles inside the javascript, which can get hard to manage and violates principles of "Separation of Concerns".
+
+A utility-driven library like Tailwind is another alternative, but requires knowledge of how that library works, can lead to overuse of css classnames in components.
+
+## What You'd Change
+
+_if this were going into a production design system used
+by 2+ teams, what would you architect differently?_
+
+- Components would be packaged and versioned so they can be imported into other projects as a shared dependency, rather than copied. 
+- Storybook would be implemented for component documentation and visual testing.
+- The current pluralization utility uses `Intl.PluralRules` which handles basic cases but not irregular words with no plural form _("fish", "sheep")_ or irregular plurals _("person" → "people")_. 
+  - A more robust solution like the `pluralize` npm package would be recommended for production.
+- For theming, a more robust token pipeline like Style Dictionary could generate tokens from a single source of truth, keeping design and code in sync.
+
+# More Details
+
+Additional Decisions can be found in [./ADR_Expanded.md](ADR_Expanded.md)
+
+That covers topics including the pacakge manager, CI/CD, testing, among other things.
