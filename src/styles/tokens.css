@@ -75,6 +75,20 @@
   --color-success: #009500;
   --color-warning: #b30000;
   --color-info: #0000ff;
+
+  /* badges */
+  --color-badge-text: #1a1a1a;
+  --color-badge-red: #ff000055;
+  --color-badge-green: #00950055;
+  --color-badge-yellow: #f6ff00aa;
+  --color-badge-blue: #0000ff55;
+  --color-badge-gray: #9a9a9455;
+  --color-badge-purple: #80008055;
+
+  /* shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
 }
 
 [data-theme="dark"] {
@@ -100,4 +114,18 @@
   --color-success: #00c200;
   --color-warning: #ff8a8a;
   --color-info: #9e9eff;
+
+  /* badges */
+  --color-badge-text: #f9f9f9;
+  --color-badge-red: #ff000099;
+  --color-badge-green: #00c20099;
+  --color-badge-yellow: #f6ff00bb;
+  --color-badge-blue: #9e9eff99;
+  --color-badge-gray: #55555099;
+  --color-badge-purple: #80008099;
+
+  /* shadows */
+  --shadow-sm: 0 1px 2px rgba(255, 255, 255, 0.05);
+  --shadow-md: 0 4px 6px rgba(255, 255, 255, 0.1);
+  --shadow-lg: 0 10px 15px rgba(255, 255, 255, 0.1);
 }

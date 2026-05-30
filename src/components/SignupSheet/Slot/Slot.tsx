@@ -1,8 +1,8 @@
 import type { SlotData, SlotGroupData } from "@/types.ts";
-import { SlotAction } from "@/components/SignupSheet/SlotAction.tsx";
+import { SlotAction } from "@/components/SignupSheet/Slot/SlotAction.tsx";
 import styles from "./Slot.module.css";
 import { useSignUpSheet } from "@/components/SignupSheet/useSignupSheet.ts";
-import { ParticipantBadge } from "@/components/ParticipantBadge/ParticipantBadge.tsx";
+import { ParticipantBadge } from "@/components/SignupSheet/ParticipantBadge/ParticipantBadge.tsx";
 
 interface SlotProps {
   slotId: SlotData["id"];

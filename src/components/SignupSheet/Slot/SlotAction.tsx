@@ -2,6 +2,7 @@ import type { SlotData, SlotGroupData } from "@/types.ts";
 import { Button } from "@/components/ui/Button.tsx";
 import { useSignUpSheet } from "@/components/SignupSheet/useSignupSheet.ts";
 import styles from "./SlotAction.module.css";
+import { pluralize } from "@/util/pluralize.ts";
 
 interface SlotActionProps {
   slotId: SlotData["id"];
@@ -25,7 +26,9 @@ function SlotAction({ slotId, groupId }: SlotActionProps) {
   const remainingSpots =
     (slot && slot.capacity - slot.participants.length) || 0;
 
-  if (!slot) return null;
+  if (!slot) {
+    return null;
+  }
 
   const isSignedUp = slot?.participants.includes(currentUser.name);
   const isFull = slot?.participants.length >= slot?.capacity;
@@ -48,7 +51,8 @@ function SlotAction({ slotId, groupId }: SlotActionProps) {
     <div className={styles.slotActionContainer}>
       {remainingSpots > 0 ? (
         <span className={styles.spotsCount}>
-          {remainingSpots} / {slot.capacity} spots
+          {remainingSpots} {pluralize("spot", remainingSpots)} remaining out of{" "}
+          {slot.capacity}
         </span>
       ) : (
         <span className={`${styles.spotsCount} ${styles.full}`}>

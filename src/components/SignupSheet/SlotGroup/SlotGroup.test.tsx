@@ -4,14 +4,14 @@
 import { render, screen, cleanup } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import "@testing-library/jest-dom/vitest";
-import { SlotGroup } from "./SlotGroup";
-import { useSignUpSheet } from "./useSignupSheet";
+import { SlotGroup } from "./SlotGroup.tsx";
+import { useSignUpSheet } from "../useSignupSheet.ts";
 
-vi.mock("./useSignupSheet", () => ({
+vi.mock("../useSignupSheet", () => ({
   useSignUpSheet: vi.fn(),
 }));
 
-vi.mock("@/components/SignupSheet/Slot.tsx", () => ({
+vi.mock("@/components/SignupSheet/Slot/Slot.tsx", () => ({
   Slot: ({ slotId }: { slotId: string }) => (
     <div data-testid={`slot-${slotId}`}>Slot {slotId}</div>
   ),

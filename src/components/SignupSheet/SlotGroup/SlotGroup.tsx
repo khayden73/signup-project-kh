@@ -1,5 +1,5 @@
 import type { SlotGroupData } from "@/types.ts";
-import { Slot } from "@/components/SignupSheet/Slot.tsx";
+import { Slot } from "@/components/SignupSheet/Slot/Slot.tsx";
 import styles from "./SlotGroup.module.css";
 import { useSignUpSheet } from "@/components/SignupSheet/useSignupSheet.ts";
 

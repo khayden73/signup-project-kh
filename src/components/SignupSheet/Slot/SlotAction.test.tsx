@@ -6,11 +6,11 @@
 
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { SlotAction } from "./SlotAction";
-import { useSignUpSheet } from "./useSignupSheet";
+import { SlotAction } from "./SlotAction.tsx";
+import { useSignUpSheet } from "../useSignupSheet.ts";
 import "@testing-library/jest-dom/vitest";
 
-vi.mock("./useSignupSheet", () => ({
+vi.mock("../useSignupSheet", () => ({
   useSignUpSheet: vi.fn(),
 }));
 
@@ -48,7 +48,10 @@ describe("SlotAction", () => {
 
     render(<SlotAction slotId="1" groupId="g1" />);
 
-    expect(screen.getByText("10 / 10 spots")).toBeInTheDocument();
+    // 2 spots remaining out of 4
+    expect(
+      screen.getByText("10 spots remaining out of 10"),
+    ).toBeInTheDocument();
     const button = screen.getByRole("button", {
       name: /sign up for this slot/i,
     });
@@ -67,7 +70,7 @@ describe("SlotAction", () => {
 
     render(<SlotAction slotId="1" groupId="g1" />);
 
-    expect(screen.getByText("9 / 10 spots")).toBeInTheDocument();
+    expect(screen.getByText("9 spots remaining out of 10")).toBeInTheDocument();
     const button = screen.getByRole("button", {
       name: /cancel your sign up for this slot/i,
     });

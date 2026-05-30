@@ -1,6 +1,6 @@
-import { SlotGroup } from "./SlotGroup";
-import { Slot } from "./Slot";
-import { Header } from "./Header";
+import { SlotGroup } from "./SlotGroup/SlotGroup.tsx";
+import { Slot } from "./Slot/Slot.tsx";
+import { Header } from "./Header/Header.tsx";
 import type {
   CurrentUserData,
   SignUpSheetData,
