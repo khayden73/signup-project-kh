@@ -11,8 +11,8 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:run": "vitest run",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format": "prettier --write \"src/**/{*.ts,*.tsx,*.css}\"",
+    "format:check": "prettier --check \"src/**/{*.ts,*.tsx,*.css}\""
   },
   "dependencies": {
     "@primer/octicons-react": "^19.27.0",
