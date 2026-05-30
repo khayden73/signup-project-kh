@@ -1,7 +1,8 @@
 import styles from "./Button.module.css";
+import type { ReactNode } from "react";
 
 interface ButtonProps {
-  children: React.ReactNode;
+  children: ReactNode;
   onClick: () => void;
   disabled?: boolean;
   ariaLabel?: string;
