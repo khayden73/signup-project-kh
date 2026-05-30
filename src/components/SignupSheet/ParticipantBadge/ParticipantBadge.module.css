@@ -10,10 +10,10 @@
   & + &:not(.current-user) {
     &:nth-child(2n) {
       background-color: var(--color-badge-yellow);
+      color: var(--color-black);
     }
     &:nth-child(3n) {
       background-color: var(--color-badge-purple);
-      color: var(--color-black);
     }
     &:nth-child(4n) {
       background-color: var(--color-badge-gray);
