@@ -8,13 +8,13 @@ import type {
   SlotData,
   SlotGroupData,
 } from "@/types.ts";
-import { useReducer } from "react";
+import { type ReactNode, useReducer } from "react";
 import { signUpSheetReducer } from "@/components/SignupSheet/SignupSheetReducer.ts";
 import { SignUpSheetContext } from "@/components/SignupSheet/SignupSheetContext.ts";
 import styles from "./SignUpSheet.module.css";
 
 interface SignUpSheetProps {
-  children: React.ReactNode;
+  children: ReactNode;
   data: SignUpSheetData;
   currentUser: CurrentUserData;
 }

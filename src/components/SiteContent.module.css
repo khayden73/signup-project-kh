@@ -1,8 +1,7 @@
 .site-content {
-    padding: var(--space-2);
+  padding: var(--space-2);
 
-    @container root-container (min-width: 480px) {
-        padding: var(--space-4);
-    }
+  @container root-container (min-width: 480px) {
+    padding: var(--space-4);
+  }
 }
-

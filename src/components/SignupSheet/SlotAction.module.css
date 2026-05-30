@@ -1,31 +1,31 @@
 .slot-action-container {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-2) 0;
-    flex-direction: column;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  flex-direction: column;
 
-    @container slot-header (min-width: 480px) {
-        flex-direction: row;
-        padding: var(--space-4) 0;
-    }
+  @container slot-header (min-width: 480px) {
+    flex-direction: row;
+    padding: var(--space-4) 0;
+  }
 }
 
 .slot-action-cta {
-    background-color: var(--color-info);
+  background-color: var(--color-info);
 
-    &.cancel {
-        background-color: var(--color-warning);
-    }
+  &.cancel {
+    background-color: var(--color-warning);
+  }
 }
 
 .spots-count {
-    font-size: var(--font-size-small);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-info);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-info);
 
-    &.full {
-        color: var(--color-warning);
-    }
+  &.full {
+    color: var(--color-warning);
+  }
 }

@@ -1,0 +1,7 @@
+# Ignore artifacts:
+
+# Ignore all json files:
+**/*.json
+
+# Ignore all HTML files:
+**/*.html

@@ -1,11 +1,11 @@
 .signup-sheet-container {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    border: 1px solid var(--color-accent);
-    background-color: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  border: 1px solid var(--color-accent);
+  background-color: var(--color-surface);
 
-    /* container query */
-    container-type: inline-size;
-    container-name: signup-sheet;
+  /* container query */
+  container-type: inline-size;
+  container-name: signup-sheet;
 }
