@@ -12,13 +12,17 @@ interface SlotActionProps {
 const actions = {
   SIGN_UP: {
     buttonText: "Sign up",
-    ariaLabel: "Sign up for this slot",
+    ariaLabel: "Sign up for %label%",
   },
   CANCEL: {
     buttonText: "Cancel",
-    ariaLabel: "Cancel your sign up for this slot",
+    ariaLabel: "Cancel your sign up for %label%",
   },
 };
+
+function getAriaLabel(message: string, label: string) {
+  return message.replace("%label%", label);
+}
 
 function SlotAction({ slotId, groupId }: SlotActionProps) {
   const { getSlot, currentUser, dispatch } = useSignUpSheet();
@@ -64,7 +68,9 @@ function SlotAction({ slotId, groupId }: SlotActionProps) {
         onClick={handleClick}
         disabled={isFull && !isSignedUp}
         ariaLabel={
-          isSignedUp ? actions.CANCEL.ariaLabel : actions.SIGN_UP.ariaLabel
+          isSignedUp
+            ? getAriaLabel(actions.CANCEL.ariaLabel, slot.label)
+            : getAriaLabel(actions.SIGN_UP.ariaLabel, slot.label)
         }
       >
         {isSignedUp ? actions.CANCEL.buttonText : actions.SIGN_UP.buttonText}

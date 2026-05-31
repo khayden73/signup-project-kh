@@ -9,9 +9,13 @@ Built with React 19, TypeScript, and Vite.
 It supports light and dark theming via CSS custom properties and accessibility best practices for keyboard navigation, color contrast and ARIA attributes. 
 Includes a demo page showcasing the participant experience.
 
+### The ADR
+
+The ADR can be found at [docs/ADR.md](docs/ADR.md)
+
 ### Demo Page
 
-Once running locally, You should see the demo page which includes a SignupSheet for an event that includes several groups of slots with participant names.
+Once running locally, you should see the demo page which includes a SignupSheet for an event that includes several groups of slots with participant names.
 
 ### How to run this project
 
@@ -50,12 +54,7 @@ $ pnpm test:run
 
 # view test coverage report
 $ pnpm test:coverage
-
 ```
-
-### The ADR
-
-The ADR can be found at [docs/ADR.md](docs/ADR.md)
 
 ### AI usage
 
@@ -66,3 +65,11 @@ For this project, it was stipulated that
 As this was a fairly small codebase, I was able to scaffold and write the code for the components and logic without using AI tools.
 
 I did use Claude for adding tests, but also had to dig into some of the test code to diagnose and fix failures.
+
+### Some CSS things to make note of
+
+I really tend to nerd out over CSS things. 
+Using these techniques means less logic in the code to handle these things.
+
+- use of container queries for responsiveness
+- use of adjacent sibling and nth child selectors to give the badges alternating colors
