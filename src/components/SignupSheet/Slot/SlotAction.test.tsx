@@ -53,7 +53,7 @@ describe("SlotAction", () => {
       screen.getByText("10 spots remaining out of 10"),
     ).toBeInTheDocument();
     const button = screen.getByRole("button", {
-      name: /sign up for this slot/i,
+      name: /sign up for Slot 1/i,
     });
     expect(button).toBeInTheDocument();
     expect(button).toHaveTextContent("Sign up");
@@ -72,7 +72,7 @@ describe("SlotAction", () => {
 
     expect(screen.getByText("9 spots remaining out of 10")).toBeInTheDocument();
     const button = screen.getByRole("button", {
-      name: /cancel your sign up for this slot/i,
+      name: /cancel your sign up for Slot 1/i,
     });
     expect(button).toBeInTheDocument();
     expect(button).toHaveTextContent("Cancel");
@@ -91,7 +91,7 @@ describe("SlotAction", () => {
 
     expect(screen.getByText("no spots left")).toBeInTheDocument();
     const button = screen.getByRole("button", {
-      name: /sign up for this slot/i,
+      name: /sign up for Slot 1/i,
     });
     expect(button).toBeInTheDocument();
     expect(button).toBeDisabled();
@@ -109,7 +109,7 @@ describe("SlotAction", () => {
 
     expect(screen.getByText("no spots left")).toBeInTheDocument();
     const button = screen.getByRole("button", {
-      name: /cancel your sign up for this slot/i,
+      name: /cancel your sign up for Slot 1/i,
     });
     expect(button).toBeInTheDocument();
     expect(button).not.toBeDisabled();
@@ -126,7 +126,7 @@ describe("SlotAction", () => {
 
     render(<SlotAction slotId="1" groupId="g1" />);
     const button = screen.getByRole("button", {
-      name: /sign up for this slot/i,
+      name: /sign up for Slot 1/i,
     });
     fireEvent.click(button);
 
@@ -147,7 +147,7 @@ describe("SlotAction", () => {
 
     render(<SlotAction slotId="1" groupId="g1" />);
     const button = screen.getByRole("button", {
-      name: /cancel your sign up for this slot/i,
+      name: /cancel your sign up for Slot 1/i,
     });
     fireEvent.click(button);
 
